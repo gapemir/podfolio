@@ -16,11 +16,11 @@
     $encFolder = substr($encFolder, 0, 16);
     $encFolder = strtoupper($encFolder);
 
-    $sql = "INSERT INTO folder (folderid, userid, name, fileKey, parent) VALUES ('$encFolder', '$userid', '$name', '$fileKey', NULLIF('$parent', ''))";
+    $sql = "INSERT INTO folder (storeid, userid, name, fileKey, parent) VALUES ('$encFolder', '$userid', '$name', '$fileKey', NULLIF('$parent', ''))";
     $result = mysqli_query($conn, $sql);
     if($result) {
         echo json_encode( [ "status" => Ret::Ok->value, "folder" => [
-                    "folderId" => $encFolder, 
+                    "storeid" => $encFolder, 
                     "name"=> $name,
                     "fileKey" => $fileKey,
                     "public" => false,
