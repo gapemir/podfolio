@@ -168,6 +168,7 @@ namespace pod {
                         console.error("Error deleting folder");
                     }
                 }
+                dlg.dispose();
             }, this);
             del.setStyle("grid-column", "1 / span 2");
             this._menu.add(del);
@@ -205,6 +206,7 @@ namespace pod {
                     this.sendEvent("changeData", {index: this._data.storeid, key: "name", value: dlg.content.value});
                 }
             }
+            dlg.dispose();
         }
     }
 }

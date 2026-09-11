@@ -6,8 +6,6 @@ namespace pod {
             this.sticky = true;
             this.left.add(new gn.ui.basic.Label(this.tr("PODFOLIO")));
             this.center.add(new gn.ui.basic.Label(this.tr("YOUR_PERSONAL_PASTEBIN")));
-            let notif = new gn.ui.basic.Icon(30, "fa-message", ["fa-solid"]);
-            this.right.add(notif);
             this.right.layoutManager.gap = 10;
             let user = new gn.ui.basic.Icon(30, "fa-user", ["fa-solid"])
             user.addEventListener("click", function () {

@@ -211,6 +211,7 @@ namespace pod {
                     this.sendEvent("removeData", this._data.storeid);
                 }    
             }
+            dlg.dispose();
         }
         async _noteChanged(e) {
             if(!this._changeTimer) {
@@ -244,6 +245,7 @@ namespace pod {
                     this.sendEvent("changeData", {index: this._data.storeid, key: "name", value: dlg.content.value})
                 }
             }
+            dlg.dispose();
         }
     }
 }
