@@ -35,13 +35,11 @@ namespace pod {
                 this.add(this._tileContainer);
 
                 let allItems = [ ...data.folders, ...data.notes, ...data.files ];
+                data.folders.forEach(el => {
+                    el.subitems = [];
+                });
                 allItems.forEach(el => {
                     el.display = el.name;
-                    if(!gn.lang.Var.isNull(el.mimetype)){
-                        el.type = gn.model.Model.Type.item;
-                    }else {
-                        el.type = gn.model.Model.Type.group;
-                    }
                 });
                 this._tileContainer.model.key = "storeid";
                 this._tileContainer.model.setDataFromFlat(allItems, "parent")
