@@ -19,8 +19,8 @@
     $encFolder = substr($encFolder, 0, 16);
     $encFolder = strtoupper($encFolder);
 
-    $sql = "INSERT INTO folder (storeid, userid, name, fileKey, parent) VALUES ('$encFolder', '$userid', '$name', '$fileKey', NULLIF('$parent', ''))";
-    $result = mysqli_query($conn, $sql);
+    $sql = "INSERT INTO folder (storeid, userid, name, fileKey, parent) VALUES (?, ?, ?, ?, NULLIF(?, ''))";
+    $result = mysqli_execute_query($conn, $sql, [$encFolder, $userid, $name, $fileKey, $parent]);
     if($result) {
         echo json_encode( [ "status" => Ret::Ok->value, "folder" => [
                     "storeid" => $encFolder, 
@@ -29,6 +29,7 @@
                     "public" => false,
                     "advertise" => false,
                     "createdAt" => date("Y-m-d H:i:s"),
+                    "modifiedAt" => time(),
                     "parent" => $parent=="null" ? null : $parent,
                     ] ] );
     } else {

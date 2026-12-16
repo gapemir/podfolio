@@ -49,8 +49,8 @@
         $target_file = $target_dir . $internalFileName . "." . pathinfo( $_FILES["file"]["name"], PATHINFO_EXTENSION );
 
         if ( move_uploaded_file ($_FILES["file"]["tmp_name"], $target_file ) ) {
-            $sql = "INSERT INTO file (storeid, name, fileKey, userid, mimetype, parent) VALUES ('$internalFileName', '$fileNameToStore', '$fileKey', '$userid', '$mimeType', NULLIF('$parent',''))";
-            if( mysqli_execute_query($conn, $sql) ) {
+            $sql = "INSERT INTO file (storeid, name, fileKey, userid, mimetype, parent) VALUES (?, ?, ?, ?, ?, NULLIF(?,''))";
+            if( mysqli_execute_query($conn, $sql, [$internalFileName, $fileNameToStore, $fileKey, $userid, $mimeType, $parent]) ) {
                 echo json_encode( [ "status" => Ret::Ok->value, "file" => [
                     "storeid" => $internalFileName, 
                     "name"=> $fileNameToStore,
@@ -58,6 +58,8 @@
                     "public" => false,
                     "advertise" => false,
                     "createdAt" => date("Y-m-d H:i:s"),
+                    "size" => filesize($target_file),
+                    "modifiedAt" => filemtime($target_file),
                     "mimetype" => $mimeType,
                     "parent" => $parent=="null" ? null : $parent,
                 ] ] );
@@ -72,8 +74,8 @@
         if( $chunkPart == 1 ) {
             $internalFileName = substr( hash( "sha256", $fileNameToStore . time() . uniqid() ), 0, 20 ); // Add uniqid() for better collision avoidance
         } else {
-            $sql = "SELECT storeid FROM file WHERE name='$fileNameToStore'";
-            $result = mysqli_execute_query($conn, $sql);
+            $sql = "SELECT storeid FROM file WHERE name=?";
+            $result = mysqli_execute_query($conn, $sql, [$fileNameToStore]);
             if ( mysqli_num_rows( $result ) == 0 ) {
                 die(json_encode(['status' => Ret::Other->value, 'message' => 'File not found.']));
             }
@@ -91,9 +93,9 @@
         if (move_uploaded_file($_FILES["file"]["tmp_name"], $chunkFileName)) {
             if( $chunkPart == 1 ) {
                 $fileKey = bin2hex(random_bytes(32));
-                $mimeType = mime_content_type($_FILES["file"]["tmp_name"]);
-                $sql = "INSERT INTO file (storeid, name, fileKey, userid, mimetype, parent) VALUES ('$internalFileName', '$fileNameToStore', '$fileKey', '$userid', '$mimeType', NULLIF('$parent',''))";
-                if( !mysqli_execute_query($conn, $sql) ) {
+                $mimeType = mime_content_type($chunkFileName);
+                $sql = "INSERT INTO file (storeid, name, fileKey, userid, mimetype, parent) VALUES (?, ?, ?, ?, ?, NULLIF(?,''))";
+                if( !mysqli_execute_query($conn, $sql, [$internalFileName, $fileNameToStore, $fileKey, $userid, $mimeType, $parent]) ) {
                     die( json_encode( [ "status" => Ret::Other->value, "message" => "Failed to insert file record into database" ] ) );
                 }
             }
@@ -127,11 +129,11 @@
                 //echo json_encode(["status" => Ret::Ok->value, "message" => "File reassembly complete."]);
 
                 $mimeType = mime_content_type($finalFile);
-                $sql = "UPDATE file SET mimetype='$mimeType' WHERE storeid='$internalFileName'";
-                mysqli_execute_query($conn, $sql);
+                $sql = "UPDATE file SET mimetype=? WHERE storeid=?";
+                mysqli_execute_query($conn, $sql, [$mimeType, $internalFileName]);
 
-                $sql = "SELECT fileKey, public, advertise, createdAt, mimetype FROM file WHERE storeid='$internalFileName'";
-                $result = mysqli_execute_query($conn, $sql);
+                $sql = "SELECT fileKey, public, advertise, createdAt, mimetype FROM file WHERE storeid=?";
+                $result = mysqli_execute_query($conn, $sql, [$internalFileName]);
                 $row = mysqli_fetch_assoc($result);
                 $fileKey = $row['fileKey'];
                 $public = $row['public'];
@@ -144,6 +146,8 @@
                     "public" => false,
                     "advertise" => false,
                     "createdAt" => date("Y-m-d H:i:s"),
+                    "size" => filesize($finalFile),
+                    "modifiedAt" => filemtime($finalFile),
                     "mimetype" => $mimeType,
                     "parent" => $parent=="null" ? null : $parent,
                 ] ] );

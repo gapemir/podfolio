@@ -11,6 +11,10 @@ namespace pod {
             let download = new gn.ui.basic.Icon(14, "fa-download", ["fa-solid"]);
             download.tooltip = this.tr("DOWNLOAD");
             download.addEventListener("click", function(){
+                if(this._contentType() == "note") {
+                    this._downloadNote();
+                    return;
+                }
                 gn.app.App.instance().downloadFile("./data/" + gn.app.App.instance().userId + "/" + this._data.storeid + "?key=" + this._data.fileKey, this._data.name);
             }, this);
             this._head.add(download);
@@ -58,6 +62,9 @@ namespace pod {
                 this._contentItem.addClass("gn-note");
                 this._contentItem.value = this._data.content;
                 this._contentItem.addEventListener("input", function(e) {
+                    if(this._noteEditor) {
+                        this._noteEditor.value = this._contentItem.value;
+                    }
                     this.sendEvent("noteChanged", { content: this._contentItem.value, storeid: this._data.storeid });
                 }, this);  
             } 
@@ -70,7 +77,15 @@ namespace pod {
             }
             this._cont.add(this._contentItem);
 
+            this._footer = new pod.TileFooter();
+            this._footer.info = this._data;
+            this.add(this._footer);
+
             this._headText.addEventListener("click", function(){
+                if(this._contentType() == "note") {
+                    this._openNote();
+                    return;
+                }
                 window.location.href = "./data/" + gn.app.App.instance().userId + "/" + this._data.storeid + "?key=" + this._data.fileKey;
             }.bind(this));
             /*this._contentItem.onclick = function(){
@@ -127,10 +142,37 @@ namespace pod {
                         this._advertiseIcon.addClass("gn-exclude");
                     }
                     break;
+                case "size":
+                case "modifiedAt":
+                    this._footer.info = this._data;
+                    break;
                 case "name": 
                     this._headText.text = this._data.name;
+                    if(this._noteWindow) {
+                        this._noteWindow.title = this._data.name;
+                    }
                     break;
             }
+        }
+        /** opens the note in a bigger window, its text is kept in sync with the tile */
+        _openNote() {
+            if(!this._noteWindow) {
+                this._noteWindow = this.own(new gn.ui.window.FloatingWindow(this._data.name, { width: 640, height: 480 }));
+                this._noteWindow.closeOnEscape = true;
+                this._noteEditor = new gn.ui.input.MultiLine("", "", "gn-note");
+                this._noteEditor.addEventListener("input", function() {
+                    this._contentItem.value = this._noteEditor.value;
+                    this.sendEvent("noteChanged", { content: this._noteEditor.value, storeid: this._data.storeid });
+                }, this);
+                this._noteWindow.add(this._noteEditor);
+            }
+            this._noteEditor.value = this._contentItem.value;
+            this._noteWindow.show();
+        }
+        _downloadNote() {
+            const url = URL.createObjectURL(new Blob([this._contentItem.value], { type: "text/plain" }));
+            gn.app.App.instance().downloadFile(url, this._data.name + ".txt");
+            URL.revokeObjectURL(url);
         }
         toggleMenu() {
             if(!this._menu) {
@@ -229,6 +271,10 @@ namespace pod {
                 token: gn.app.App.instance().token,
                 userid: gn.app.App.instance().userId
             });
+            if(data.status == 1) {
+                this.sendEvent("changeData", {index: this._data.storeid, key: "size", value: data.size});
+                this.sendEvent("changeData", {index: this._data.storeid, key: "modifiedAt", value: data.modifiedAt});
+            }
             return data.status == 1;
         }
         async _rename(e) {

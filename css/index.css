@@ -1,104 +1,101 @@
+/* podfolio overrides, loaded after gn/css/gn.css.
+   Colors come from the --gn-* variables so both light and dark theme work. */
+:root{
+    --pod-public: #2ea56a;
+}
+/* set from settings, medium is the gn default */
+:root[data-tile-size="small"]{
+    --gn-tile-size: 200px;
+    --gn-tile-height: 200px;
+}
+:root[data-tile-size="large"]{
+    --gn-tile-size: 360px;
+    --gn-tile-height: 340px;
+}
+
 html{
     scroll-behavior: smooth;
-    /*height: 100%;
-    width: 100%;
-    margin: 0;
-    padding: 0;
-    font-family: 'Roboto', sans-serif;
-    background-color: #f5f5f5;*/
 }
 body{
-    height: 100dvh;
     width: 100%;
     margin: 0;
     padding: 0;
-    /*background-color: #f5f5f5;*/
-    background-color: #333;
 }
 
+/* login */
+.login-page {
+    justify-content: start;
+    padding-top: 24px;
+}
 .login-form {
-    width: 200px;
-    height: 300px;
-    button {
+    width: min(320px, calc(100vw - 32px));
+    height: auto;
+
+    .gn-input {
         width: 100%;
-        background-color: rgb(83, 160, 255);
+    }
+    .gn-button {
+        width: 100%;
+        min-height: 36px;
+        background-color: var(--gn-accent);
+        border-color: var(--gn-accent);
+        color: var(--gn-accent-fg);
 
         &.small {
-            align-self: end;
-            width: 60% !important;
+            background-color: transparent;
+            border-color: var(--gn-border);
+            color: var(--gn-fg);
         }
     }
 }
 
-.login-page {
-    justify-content: start;
-}
-
+/* header */
 .gn-header{
-    background-color: #333;
-    color: #fff;
-    text-align: center;
-    line-height: 50px;
-    font-size: 1.5em;
-    font-weight: 300;
+    background-color: var(--gn-surface);
+    color: var(--gn-fg);
+    border-bottom: 1px solid var(--gn-border);
+    box-sizing: border-box;
+    font-size: 1.25em;
 }
-
-#headerDummy {
-    flex-basis: 100px;
-    flex-grow: 1;
+.gn-header-left{
+    font-weight: 600;
 }
-
-#headerUser{
-    flex-basis: 60px;
-    flex-grow: 0;
-}
-#headerUserUser {
-    cursor: pointer;
-}
-#userPopup {
-    background-color: #333;
-    width: 150px;
-    z-index: 99;
-    position: absolute;
-    right: 0;
-    top: 50px;
-}
-#userPopup > div {
+.gn-header-center{
+    color: var(--gn-fg-muted);
     font-size: 0.8em;
-    cursor: pointer;
-    border: 1px solid black;
+}
+.gn-header-right > .gn-icon{
+    font-size: 22px !important; /* size is set inline by gn.ui.basic.Icon */
 }
 
-.fileTileFirst{
-    gap: 5px;
+/* tiles */
+.fileTile,
+.gn-tileItem,
+.gn-tileSubItemContainer{
+    background-color: var(--gn-surface);
+    transition: border-color 0.15s;
 }
-.fileList > div > .body {
-    width: 100%;
+.gn-tileItem:hover,
+.gn-tileSubItemContainer:hover{
+    border-color: var(--gn-accent);
 }
 
-.fileTile{
-    border: 1px solid #000;
-    height: 350px;
-    flex-basis: 350px;
-    flex-grow: 1;
-    flex-shrink: 1;
-    border-radius: 5px;
-}
 .fileHead{
-    background-color: #202020;
-    padding: 8px;
-    text-align: center;
-    font-weight: bold;
-    /*display: grid;
-    grid-template-columns: [first] calc(100% - 16px) [end] 16px;*/
-    gap: 5px;
-    border-radius: 5px 5px 0 0;
-    height: calc(30px - 16px);
-    width: calc(100% - 16px);
+    flex: 0 0 40px;
+    height: 40px;
+    padding: 0 12px;
+    gap: 10px;
+    justify-content: flex-start;
+    background-color: var(--gn-surface-2);
+    border-bottom: 1px solid var(--gn-border);
+    font-weight: 600;
 }
+/* title first, icons after it */
 .fileHead > div{
-    flex-grow: 1;
+    order: -1;
+    flex: 1 1 0;
     min-width: 0;
+    display: flex;
 }
 .fileHead label{
     overflow: hidden;
@@ -106,43 +103,165 @@ body{
     max-width: 100%;
     text-overflow: ellipsis;
 }
-.fileHead span{
-    text-align: center;
-    cursor: pointer;
+.fileHead .gn-icon{
+    flex: 0 0 auto;
+    color: var(--gn-fg-muted);
 }
-
-.fileHead i{
-    cursor: pointer;
+.fileHead .gn-icon:hover{
+    color: var(--gn-accent);
+}
+.fileHead .fa-users,
+.fileHead .fa-ad{
+    color: var(--pod-public) !important; /* color is set inline */
+    cursor: default;
 }
 
 .fileCont{
-    flex-grow: 1;
+    flex: 1 1 0;
+    min-height: 0;
     width: 100%;
-    height: 80%;
-    
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 .fileCont img{
     width: 100%;
-    object-fit: contain;
     height: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+    object-fit: contain;
 }
-.fileCont i{
-    font-size: 5em;
-    color: #fff;
+.fileCont > .gn-icon{
+    color: var(--gn-fg-muted);
 }
-.fakeTile{
-    border: 1px transparent;
+.fileFoot{
+    order: 1; /* stays under the settings menu, which is added later */
+    flex: 0 0 28px;
+    height: 28px;
+    padding: 0 12px;
+    gap: 8px;
+    justify-content: space-between;
+    border-top: 1px solid var(--gn-border);
+    font-size: 0.75em;
+    color: var(--gn-fg-muted);
+    white-space: nowrap;
 }
-
-.fileMenu{
-    flex-direction: column;
-    gap: 10px;
-}
-
 .gn-note{
     width: 100%;
     height: 100%;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+}
+.gn-note:focus{
+    box-shadow: inset 0 0 0 2px var(--gn-accent);
+}
+
+.gn-tile-sort{
+    width: 210px;
+}
+
+/* "Actions" tile */
+.fileTileFirst{
+    gap: 8px;
+    padding: 12px;
+}
+.actionButton{
+    flex: 1 1 0;
+    max-height: 48px;
+    width: 100%;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 0 16px;
+}
+.actionButton > .gn-icon{
+    width: 18px;
+    text-align: center;
+    color: var(--gn-accent);
+}
+
+/* files dragged over the page */
+.dropTarget{
+    outline: 2px dashed var(--gn-accent);
+    outline-offset: -4px;
+}
+.dropTarget.gn-tileSubItemContainer{
+    border-color: var(--gn-accent);
+    background-color: var(--gn-accent-soft);
+}
+.dropHint{
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%);
+    z-index: 100000;
+    max-width: calc(100vw - 48px);
+    padding: 10px 20px;
+    box-sizing: border-box;
+    border-radius: 999px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    background-color: var(--gn-accent);
+    color: var(--gn-accent-fg);
+    box-shadow: var(--gn-shadow);
+    pointer-events: none;
+}
+
+/* upload popup */
+.uploadDialog{
+    align-items: stretch;
+}
+.uploadDialog > .gn-input-file{
+    padding: 20px 12px;
+    border: 2px dashed var(--gn-border);
+    border-radius: var(--gn-radius-lg);
+}
+.gn-dialog{
+    width: 380px;
+}
+
+/* settings window */
+.settings{
+    height: auto;
+    padding: 8px 16px;
+}
+.settings-row{
+    height: auto;
+    min-height: 50px;
+    gap: 16px;
+    justify-content: space-between;
+}
+.settings-row + .settings-row{
+    border-top: 1px solid var(--gn-border);
+}
+.settings-row > .gn-input-combo{
+    flex: 0 0 170px;
+    min-width: 0;
+}
+
+/* tile settings */
+.fileMenu{
+    flex: 1 1 0;
+    min-height: 0;
+}
+.fileMenuButton{
+    background-color: var(--gn-danger);
+    border-color: var(--gn-danger);
+    color: #fff;
+}
+
+@media (max-width: 600px) {
+    .gn-header-center{
+        display: none;
+    }
+    .gn-tileContainerHeader{
+        justify-content: flex-start;
+    }
+    .gn-tile-sort{
+        width: 170px;
+        margin-left: auto;
+    }
 }

@@ -1,7 +1,7 @@
 namespace pod {
     class Folder extends gn.ui.tile.TileSubItemContainer {
-        constructor(data) {
-            super(data)
+        constructor(data, container) {
+            super(data, container)
 
             this.layoutManager = new gn.ui.layout.Column();
             
@@ -37,6 +37,13 @@ namespace pod {
 
             let contentItem = new gn.ui.basic.Icon(70, "fa-folder", ["fa-regular"] )
             this._cont.add(contentItem);
+
+            this._footer = new pod.TileFooter();
+            this.add(this._footer);
+            this._updateFooter();
+            for(const type of ["dataAdded", "dataRemoved", "dataChanged"]) {
+                this._container.model.addEventListener(type, this._updateFooter, this);
+            }
         
             this._headText.addEventListener("click", function(){
                 this.sendEvent("openGroup", this._data.storeid);
@@ -71,6 +78,21 @@ namespace pod {
                 gear.tooltip = "Settings";
                 this._head.add(gear);
             }
+        }
+        /** size and date of a folder come from everything inside of it */
+        _updateFooter() {
+            const model = this._container.model.sourceModel; // not filtered by search
+            if(!model.has(this._data.storeid)) {
+                return;
+            }
+            let size = 0;
+            let modifiedAt = this._data.modifiedAt || 0;
+            for(const id of model.descendants(this._data.storeid)) {
+                const item = model.data(id, gn.model.Model.DataType.all);
+                size += item.size || 0;
+                modifiedAt = Math.max(modifiedAt, item.modifiedAt || 0);
+            }
+            this._footer.info = { size: size, modifiedAt: modifiedAt, items: model.rowCount(this._data.storeid) };
         }
         updateItem(data, key) {
             super.updateItem(data, key);

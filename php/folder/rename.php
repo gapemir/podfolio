@@ -14,8 +14,8 @@
         exit();
     }
 
-    $sql = "UPDATE folder SET name='$newName' WHERE storeid='$storeid'";
-    $result = mysqli_query($conn, $sql);
+    $sql = "UPDATE folder SET name=? WHERE storeid=?";
+    $result = mysqli_execute_query($conn, $sql, [$newName, $storeid]);
     if(!$result) {
         echo JSON_encode(["status" => Ret::Other->value]);
         exit();

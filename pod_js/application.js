@@ -6,8 +6,27 @@ namespace pod {
         }
         main() {
             super.main();
-            gn.locale.LocaleManager.instance().locale = "en"
+            this._settings = new gn.data.Store(
+                { locale: "en", tileSize: "medium", foldersFirst: true, sort: 0 },
+                { persist: "podfolio.settings", saveDelay: 0 }
+            );
+            gn.locale.LocaleManager.instance().fallbackLocale = "en";
+            this._settings.watch("locale", value => {
+                gn.locale.LocaleManager.instance().locale = value;
+            }, this, true);
+            this._settings.watch("tileSize", value => {
+                document.documentElement.setAttribute("data-tile-size", value);
+            }, this, true);
             this.header = new pod.Header();
+        }
+        get settings() {
+            return this._settings;
+        }
+        openSettings() {
+            if(!this._settingsWindow) {
+                this._settingsWindow = new pod.SettingsWindow();
+            }
+            this._settingsWindow.show();
         }
         get userId() {
             let userId = gn.io.Cookie.get().podfolioUserid;

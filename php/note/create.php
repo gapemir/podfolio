@@ -20,8 +20,8 @@
 
     $today = date('d-m-Y'); // TODO we should check if we already have note with this name so we coudl do 1.2.2025(2)
 
-    $sql = "INSERT INTO note (storeid, name, content, userid, fileKey, parent) VALUES ('$encNote', '$today', '', '$userid', '$fileKey', NULLIF('$parent', ''))";
-    $result = mysqli_query($conn, $sql);
+    $sql = "INSERT INTO note (storeid, name, content, userid, fileKey, parent) VALUES (?, ?, '', ?, ?, NULLIF(?, ''))";
+    $result = mysqli_execute_query($conn, $sql, [$encNote, $today, $userid, $fileKey, $parent]);
     if($result) {
         echo json_encode( [ "status" => Ret::Ok->value, "note" => [
                     "storeid" => $encNote, 
@@ -32,6 +32,8 @@
                     "public" => false,
                     "advertise" => false,
                     "createdAt" => date("Y-m-d H:i:s"),
+                    "size" => 0,
+                    "modifiedAt" => time(),
                     "parent" => $parent=="null" ? null : $parent,
                     ] ] );
     } else {

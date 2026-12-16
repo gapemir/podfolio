@@ -36,7 +36,7 @@ namespace pod {
             this._registerForm.addClass("login-form");
             
             this._registerForm.addElement("username", new gn.ui.input.Line("", "USERNAME"), this.tr("USERNAME"), false, true);
-            this._registerForm.addElement("email", new gn.ui.input.Line("", "EMAIL"), this.tr("EMAIL"), false, true);
+            this._registerForm.addElement("email", new gn.ui.input.Line("", "EMAIL"), this.tr("EMAIL"), false, true, [gn.ui.form.Validators.email()]);
             this._registerForm.addElement("password", new gn.ui.input.Password("", "PASSWORD"), this.tr("PASSWORD"), false, true);
 
             this._registerForm.addElement("register", new gn.ui.control.Button("REGISTER"));

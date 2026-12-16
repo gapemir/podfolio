@@ -14,10 +14,10 @@
         exit();
     }
 
-    $sql = "UPDATE note SET content='$content' WHERE userid='$userid' AND storeid='$storeid'";
-    $result = mysqli_query($conn, $sql);
+    $sql = "UPDATE note SET content=?, modifiedAt=CURRENT_TIMESTAMP WHERE userid=? AND storeid=?";
+    $result = mysqli_execute_query($conn, $sql, [$content, $userid, $storeid]);
     if(!$result) {
         echo JSON_encode(["status" => Ret::Other->value]);
         exit();
     }
-    echo JSON_encode(["status" => Ret::Ok->value]);
+    echo JSON_encode(["status" => Ret::Ok->value, "size" => strlen($content), "modifiedAt" => time()]);

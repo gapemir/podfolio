@@ -22,7 +22,12 @@ namespace pod {
                     this._publicAction.addEventListener( "triggered", function(){
                         alert("soon");
                     }, this );
-                    this._popup.actions = [ this._logoutAction, this._publicAction ];
+                    this._settingsAction = new gn.core.Action("settings", this.tr("SETTINGS"));
+                    this._settingsAction.icon = new gn.ui.basic.Icon(15, "fa-gear", ["fa-solid"]);
+                    this._settingsAction.addEventListener( "triggered", function(){
+                        gn.app.App.instance().openSettings();
+                    }, this );
+                    this._popup.actions = [ this._publicAction, this._settingsAction, gn.core.Action.separator(), this._logoutAction ];
                 }
                 this._popup.show(); 
             }, this);

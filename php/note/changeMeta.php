@@ -14,8 +14,8 @@
         echo JSON_encode(["status" => Ret::UserTokenMissmatch->value]);
         exit();
     }
-    $sql = "UPDATE note SET " . $data["data"][0] . "=" . ($data["data"][1] ? "true" : "false") . " WHERE storeid = '" . $data["storeid"] . "';";
-    $result = mysqli_query($conn, $sql);
+    $sql = "UPDATE note SET " . $data["data"][0] . "=" . ($data["data"][1] ? "true" : "false") . " WHERE storeid = ?";
+    $result = mysqli_execute_query($conn, $sql, [$data["storeid"]]);
 
     if($result) {
         echo JSON_encode(["status" => Ret::Ok->value]);

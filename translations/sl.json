@@ -1,0 +1,55 @@
+{
+    "tr":{
+        "PUBLIC" : "Javno",
+        "ADVERTISE" : "Oglasuj",
+
+        "PODFOLIO": "Podfolio",
+        "YOUR_PERSONAL_PASTEBIN" : "Tvoja osebnia prilepna stena",
+
+        "UPLOAD_A_FILE" : "Naloži datoteko",
+        "RENAME_FILE_OPTIONAL" : "Preimenuj datoteko (neobvezno):",
+        "FILE_WITHOUT_EXTENSION" : "datoteka brez končnice",
+        "NAME_OF_NEW_FOLDER" : "ime nove mape",
+        "NEW_FOLDER" : "Nova mapa",
+        "NEW_NOTE" : "Nov zapisek",
+
+        "ACTIONS" : "Akcije",
+
+        "HOME" : "Domov",
+
+        "ADD_FILE" : "Dodaj datoteko",
+        "ADD_FOLDER" : "Dodaj mapo",
+        "ADD_NOTE" : "Dodaj zapisek",
+        "NO_FILE_SELECTED" : "Najprej izberi datoteko",
+        "FOLDER_NAME_EMPTY" : "Ime mape ne sme biti prazno",
+        "FILE_SUCCESSFULLY_UPLOADED" : "Datoteka je naložena",
+        "UPLOAD_FAILED" : "Nalaganje datoteke ni uspelo",
+        "CREATE_FAILED" : "Ustvarjanje ni uspelo, poskusi znova",
+        "SETTINGS" : "Nastavitve",
+        "THEME" : "Tema",
+        "THEME_AUTO" : "Sistemska",
+        "THEME_LIGHT" : "Svetla",
+        "THEME_DARK" : "Temna",
+        "LANGUAGE" : "Jezik",
+        "TILE_SIZE" : "Velikost ploščic",
+        "SIZE_SMALL" : "Majhna",
+        "SIZE_MEDIUM" : "Srednja",
+        "SIZE_LARGE" : "Velika",
+        "FOLDERS_FIRST" : "Najprej prikaži mape",
+        "MY_PUBLIC_PAGE" : "Moja javna stran",
+        "SHARE" : "Deli",
+        "RENAME" : "Preimenuj",
+        "RENAME_FOLDER" : "Preimenuj mapo",
+        "NEW_NAME" : "Novo ime",
+        "NEW NAME" : "Novo ime",
+        "DELETE_FOLDER" : "Izbriši mapo",
+        "ARE_YOU_SURE_DELETE_FOLDER" : "Ali res želiš izbrisati to mapo?",
+        "YOU_SURE_YOU_WANT_TO_DELETE_THIS_FILE" : "Ali res želiš to izbrisati?",
+        "SIZE" : "Velikost",
+        "MODIFIED" : "Spremenjeno",
+        "%1_ITEMS" : ["%1 element", "%1 elementa", "%1 elementi", "%1 elementov"],
+        "DROP_TO_UPLOAD_TO_%1" : "Spusti za nalaganje v „%1“",
+        "%1_FILES_UPLOADED" : ["%1 datoteka naložena", "%1 datoteki naloženi", "%1 datoteke naložene", "%1 datotek naloženih"],
+        "FOLDERS_CANNOT_BE_UPLOADED" : "Map ni mogoče naložiti, samo datoteke"
+    }
+}

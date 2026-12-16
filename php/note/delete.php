@@ -14,8 +14,8 @@
         exit();
     }
 
-    $sql = "DELETE FROM note WHERE storeid = '$storeid' AND userid = '$userid'";
-    if( mysqli_execute_query($conn, $sql) ) {
+    $sql = "DELETE FROM note WHERE storeid = ? AND userid = ?";
+    if( mysqli_execute_query($conn, $sql, [$storeid, $userid]) ) {
         echo json_encode( [ "status" => Ret::Ok->value ] );
     } else {
         echo json_encode( [ "status" => Ret::Other->value, "message" => "Failed to delete note record from database" ] );

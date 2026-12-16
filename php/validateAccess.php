@@ -15,10 +15,10 @@
     }
 
 
-    $sql = "SELECT storeid, name, public, fileKey, mimeType, '__EMPTY__' AS content FROM file WHERE name = '$file' OR storeid = '$file'
+    $sql = "SELECT storeid, name, public, fileKey, mimeType, '__EMPTY__' AS content FROM file WHERE name = ? OR storeid = ?
         UNION
-        SELECT storeid, name, public, fileKey, 'gn-note/' AS mimeType, content FROM note WHERE name = '$file' OR storeid = '$file'";
-    $result = mysqli_execute_query($conn, $sql);
+        SELECT storeid, name, public, fileKey, 'gn-note/' AS mimeType, content FROM note WHERE name = ? OR storeid = ?";
+    $result = mysqli_execute_query($conn, $sql, [$file, $file, $file, $file]);
 
     if($dev){
         echo "<pre>";
@@ -40,8 +40,8 @@
             $imagePath = '../data/' . $userid . '/' . $row['storeid'] . '.' . pathinfo($row['name'], PATHINFO_EXTENSION);
             $isNote = str_starts_with($row['mimeType'], "gn-note/");
             if (file_exists($imagePath) || $isNote ) {
-                $mimeType = mime_content_type( $imagePath );
-                $fileSize = filesize( $imagePath );
+                $mimeType = $isNote ? false : mime_content_type( $imagePath );
+                $fileSize = $isNote ? 0 : filesize( $imagePath );
                 if( !$dev ) {
                     if( $mimeType === false && $isNote ) {
                         $mimeType = "text/plain";
@@ -75,9 +75,9 @@
                             echo fread( $handle, $bufferSize );
                             flush();
                         }
+                        fclose( $handle );
                     }
 
-                    fclose( $handle );
                     exit();
                 } else {
                     var_dump($imagePath);

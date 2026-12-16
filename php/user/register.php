@@ -18,8 +18,8 @@
     $encUsername = substr($encUsername, 0, 16);
     $encUsername = strtoupper($encUsername);
 
-    $sql = "SELECT * FROM user WHERE username = '$username' OR email = '$email'";
-    $result = mysqli_query($conn, $sql);
+    $sql = "SELECT * FROM user WHERE username = ? OR email = ?";
+    $result = mysqli_execute_query($conn, $sql, [$username, $email]);
     if( mysqli_num_rows($result) > 0 ) {
         echo JSON_encode(["status" => Ret::UserExists->value]);
         exit();
@@ -32,8 +32,8 @@
     }
 
     $token = bin2hex(random_bytes(32));
-    $sql = "INSERT INTO user (username, userid, password, email, token) VALUES ('$username', '$encUsername', '$password', '$email', '$token')";
-    if( mysqli_execute_query($conn, $sql) ) {
+    $sql = "INSERT INTO user (username, userid, password, email, token) VALUES (?, ?, ?, ?, ?)";
+    if( mysqli_execute_query($conn, $sql, [$username, $encUsername, $password, $email, $token]) ) {
         echo JSON_encode(["status" => Ret::Ok->value, "token" => $token, "userid" => $encUsername]);
     } else {
         echo JSON_encode(["status" => Ret::Other->value, "message" => "could not insert into database, error=".mysqli_error($conn).""]);

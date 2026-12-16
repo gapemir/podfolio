@@ -14,8 +14,8 @@
         exit();
     }
     $target_dir = __DIR__ . "/../../data/" . $userid . "/";
-    $sql = "SELECT name FROM file WHERE storeid = '$storeid' AND userid = '$userid'";
-    $result = mysqli_query($conn, $sql);
+    $sql = "SELECT name FROM file WHERE storeid = ? AND userid = ?";
+    $result = mysqli_execute_query($conn, $sql, [$storeid, $userid]);
     $row = mysqli_fetch_assoc($result);
 
     $target_file = $target_dir . $storeid;
@@ -25,8 +25,8 @@
     //     echo json_encode( [ "status" => Ret::FileNotExists->value ] );
     //     exit();
     // }
-    $sql = "DELETE FROM file WHERE storeid = '$storeid' AND userid = '$userid'";
-    if( mysqli_execute_query($conn, $sql) ) {
+    $sql = "DELETE FROM file WHERE storeid = ? AND userid = ?";
+    if( mysqli_execute_query($conn, $sql, [$storeid, $userid]) ) {
         unlink($target_file);
         echo json_encode( [ "status" => Ret::Ok->value ] );
     } else {

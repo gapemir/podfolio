@@ -12,8 +12,8 @@
             exit();
         }
     } else {
-        $sql = "SELECT storeid FROM folder WHERE storeid = '$storeid' AND public = true";
-        $result = mysqli_query($conn, $sql);
+        $sql = "SELECT storeid FROM folder WHERE storeid = ? AND public = true";
+        $result = mysqli_execute_query($conn, $sql, [$storeid]);
         if( mysqli_num_rows($result) == 0 ) {
             echo json_encode(["status" => Ret::FolderNotFound->value]);
             exit();
@@ -37,8 +37,8 @@
     function constructZip($zip, $parentId, $folderPath = "/") {
         global $conn, $userid;
 
-        $sql = "SELECT storeid, name FROM file WHERE parent = '$parentId'";
-        $result = mysqli_execute_query($conn, $sql);
+        $sql = "SELECT storeid, name FROM file WHERE parent = ?";
+        $result = mysqli_execute_query($conn, $sql, [$parentId]);
         $result = mysqli_fetch_all($result, MYSQLI_ASSOC);
 
         foreach($result as $file) {
@@ -48,8 +48,8 @@
             }
         }
 
-        $sql = "SELECT storeid, name FROM folder WHERE parent = '$parentId'";
-        $result = mysqli_execute_query($conn, $sql);
+        $sql = "SELECT storeid, name FROM folder WHERE parent = ?";
+        $result = mysqli_execute_query($conn, $sql, [$parentId]);
         $result = mysqli_fetch_all($result, MYSQLI_ASSOC);
         foreach($result as $folder) {
             constructZip($zip, $folder['storeid'], $folderPath.$folder['name']."/");

@@ -7,8 +7,8 @@
     $username = $data['username'];
     $password = $data['password'];
 
-    $sql = "SELECT userid, password, token FROM user WHERE username = '$username' OR email = '$username'";
-    $result = mysqli_query($conn, $sql);
+    $sql = "SELECT userid, password, token FROM user WHERE username = ? OR email = ?";
+    $result = mysqli_execute_query($conn, $sql, [$username, $username]);
     if( mysqli_num_rows($result) == 0 ) {
         echo JSON_encode(["status" => Ret::IncorrectPassword->value]);
         exit();

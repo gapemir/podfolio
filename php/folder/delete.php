@@ -15,19 +15,20 @@
     }
 
     $children = getAllChildFiles($conn, $storeid);
-    $children = arrayToDbValueIN($conn, $children);
-    $sql = "DELETE FROM file WHERE storeid IN ('$children') AND userid = '$userid';";
-    $result = mysqli_query($conn, $sql);
-    if(!$result) {
-        echo JSON_encode(["status" => Ret::Other->value]);
-        exit();
+    foreach ($children as $child) {
+        $sql = "DELETE FROM file WHERE storeid = ? AND userid = ?";
+        $result = mysqli_execute_query($conn, $sql, [$child, $userid]);
+        if(!$result) {
+            echo JSON_encode(["status" => Ret::Other->value]);
+            exit();
+        }
     }
 
     $children = getAllChildFolders($conn, $storeid);
     $children[] = $storeid;
     foreach ($children as $key => $value) {
-        $sql = "DELETE FROM folder WHERE storeid = '$value' AND userid = '$userid';";
-        $result = mysqli_query($conn, $sql);
+        $sql = "DELETE FROM folder WHERE storeid = ? AND userid = ?;";
+        $result = mysqli_execute_query($conn, $sql, [$value, $userid]);
         if(!$result) {
             echo JSON_encode(["status" => Ret::Other->value]);
             exit();

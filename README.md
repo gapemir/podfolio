@@ -45,6 +45,7 @@ For statuses returned check `./php/inc.php` file, also do not call this file as 
         - files
         - folders
         - notes
+        files, folders and notes have `modifiedAt` (unix seconds), files and notes also `size` (bytes)
 
 `register.php`
 

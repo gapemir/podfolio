@@ -15,6 +15,41 @@
 
         "ACTIONS" : "Actions",
 
-        "HOME" : "Home"
+        "HOME" : "Home",
+
+        "ADD_FILE" : "Add file",
+        "ADD_FOLDER" : "Add folder",
+        "ADD_NOTE" : "Add note",
+        "NO_FILE_SELECTED" : "Select a file first",
+        "FOLDER_NAME_EMPTY" : "Folder name cannot be empty",
+        "FILE_SUCCESSFULLY_UPLOADED" : "File uploaded",
+        "UPLOAD_FAILED" : "File upload failed",
+        "CREATE_FAILED" : "Could not create it, please try again",
+        "SETTINGS" : "Settings",
+        "THEME" : "Theme",
+        "THEME_AUTO" : "System",
+        "THEME_LIGHT" : "Light",
+        "THEME_DARK" : "Dark",
+        "LANGUAGE" : "Language",
+        "TILE_SIZE" : "Tile size",
+        "SIZE_SMALL" : "Small",
+        "SIZE_MEDIUM" : "Medium",
+        "SIZE_LARGE" : "Large",
+        "FOLDERS_FIRST" : "Show folders first",
+        "MY_PUBLIC_PAGE" : "My public page",
+        "SHARE" : "Share",
+        "RENAME" : "Rename",
+        "RENAME_FOLDER" : "Rename folder",
+        "NEW_NAME" : "New name",
+        "NEW NAME" : "New name",
+        "DELETE_FOLDER" : "Delete folder",
+        "ARE_YOU_SURE_DELETE_FOLDER" : "Are you sure you want to delete this folder?",
+        "YOU_SURE_YOU_WANT_TO_DELETE_THIS_FILE" : "Are you sure you want to delete this?",
+        "SIZE" : "Size",
+        "MODIFIED" : "Modified",
+        "%1_ITEMS" : ["%1 item", "%1 items"],
+        "DROP_TO_UPLOAD_TO_%1" : "Drop to upload to “%1”",
+        "%1_FILES_UPLOADED" : ["%1 file uploaded", "%1 files uploaded"],
+        "FOLDERS_CANNOT_BE_UPLOADED" : "Folders cannot be uploaded, only files"
     }
 }
