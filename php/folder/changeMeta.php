@@ -17,20 +17,21 @@
 
     //update all files in folder
     $children = getAllChildFiles($conn, $data["storeid"]);
-    $sql = "UPDATE file SET " . $data["data"][0] . "=" . ($data["data"][1] ? "true" : "false") . " WHERE storeid = ?";
+    $sql = "UPDATE file SET " . $data["data"][0] . "=" . ($data["data"][1] ? "true" : "false") . " WHERE storeid = ? AND userid = ?";
     foreach ($children as $child) {
-        $result = mysqli_execute_query($conn, $sql, [$child]);
+        $result = mysqli_execute_query($conn, $sql, [$child, $userid]);
         if(!$result) {
             echo JSON_encode(["status" => Ret::Other->value]);
             exit();
         }
     }
 
-    //update all folders in the folder
+    //update the folder and all folders in it
     $children = getAllChildFolders($conn, $data["storeid"]);
-    $sql = "UPDATE folder SET " . $data["data"][0] . "=" . ($data["data"][1] ? "true" : "false") . " WHERE storeid = ?";
+    $children[] = $data["storeid"];
+    $sql = "UPDATE folder SET " . $data["data"][0] . "=" . ($data["data"][1] ? "true" : "false") . " WHERE storeid = ? AND userid = ?";
     foreach ($children as $child) {
-        $result = mysqli_execute_query($conn, $sql, [$child]);
+        $result = mysqli_execute_query($conn, $sql, [$child, $userid]);
         if(!$result) {
             echo JSON_encode(["status" => Ret::Other->value]);
             exit();

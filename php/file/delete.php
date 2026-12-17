@@ -13,24 +13,18 @@
         echo JSON_encode(["status" => Ret::UserTokenMissmatch->value]);
         exit();
     }
-    $target_dir = __DIR__ . "/../../data/" . $userid . "/";
-    $sql = "SELECT name FROM file WHERE storeid = ? AND userid = ?";
+    $sql = "SELECT storeid, name FROM file WHERE storeid = ? AND userid = ?";
     $result = mysqli_execute_query($conn, $sql, [$storeid, $userid]);
     $row = mysqli_fetch_assoc($result);
+    if( !$row ) {
+        echo json_encode( [ "status" => Ret::FileNotExists->value ] );
+        exit();
+    }
 
-    $target_file = $target_dir . $storeid;
-    $target_file = $target_file . "." . pathinfo($row["name"], PATHINFO_EXTENSION);
-    
-    // if ( !file_exists( $target_file ) ) {
-    //     echo json_encode( [ "status" => Ret::FileNotExists->value ] );
-    //     exit();
-    // }
     $sql = "DELETE FROM file WHERE storeid = ? AND userid = ?";
     if( mysqli_execute_query($conn, $sql, [$storeid, $userid]) ) {
-        unlink($target_file);
+        removeStoredFile($userid, $row['storeid'], $row['name']);
         echo json_encode( [ "status" => Ret::Ok->value ] );
     } else {
         echo json_encode( [ "status" => Ret::Other->value, "message" => "Failed to delete file record from database" ] );
     }
-    
-    

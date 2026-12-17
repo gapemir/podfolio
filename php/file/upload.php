@@ -74,8 +74,8 @@
         if( $chunkPart == 1 ) {
             $internalFileName = substr( hash( "sha256", $fileNameToStore . time() . uniqid() ), 0, 20 ); // Add uniqid() for better collision avoidance
         } else {
-            $sql = "SELECT storeid FROM file WHERE name=?";
-            $result = mysqli_execute_query($conn, $sql, [$fileNameToStore]);
+            $sql = "SELECT storeid FROM file WHERE name=? AND userid=?";
+            $result = mysqli_execute_query($conn, $sql, [$fileNameToStore, $userid]);
             if ( mysqli_num_rows( $result ) == 0 ) {
                 die(json_encode(['status' => Ret::Other->value, 'message' => 'File not found.']));
             }

@@ -19,8 +19,8 @@
         $newExt = pathinfo($newName, PATHINFO_EXTENSION);
     }
 
-    $sql = "SELECT name FROM file WHERE storeid=?";
-    $result = mysqli_execute_query($conn, $sql, [$storeid]);
+    $sql = "SELECT name FROM file WHERE storeid=? AND userid=?";
+    $result = mysqli_execute_query($conn, $sql, [$storeid, $userid]);
     $ext = "";
     if (mysqli_num_rows($result) > 0) {
         $row = mysqli_fetch_assoc($result);
@@ -33,8 +33,8 @@
         $newName = $newName.".".$ext;
     }
 
-    $sql = "UPDATE file SET name=? WHERE storeid=?";
-    $result = mysqli_execute_query($conn, $sql, [$newName, $storeid]);
+    $sql = "UPDATE file SET name=? WHERE storeid=? AND userid=?";
+    $result = mysqli_execute_query($conn, $sql, [$newName, $storeid, $userid]);
     if(!$result) {
         echo JSON_encode(["status" => Ret::Other->value]);
         exit();

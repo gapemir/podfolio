@@ -43,7 +43,7 @@
         "NEW_NAME" : "New name",
         "NEW NAME" : "New name",
         "DELETE_FOLDER" : "Delete folder",
-        "ARE_YOU_SURE_DELETE_FOLDER" : "Are you sure you want to delete this folder?",
+        "ARE_YOU_SURE_DELETE_FOLDER" : "Are you sure you want to delete this folder and everything in it?",
         "YOU_SURE_YOU_WANT_TO_DELETE_THIS_FILE" : "Are you sure you want to delete this?",
         "SIZE" : "Size",
         "MODIFIED" : "Modified",

@@ -14,25 +14,37 @@
         exit();
     }
 
-    $children = getAllChildFiles($conn, $storeid);
-    foreach ($children as $child) {
-        $sql = "DELETE FROM file WHERE storeid = ? AND userid = ?";
-        $result = mysqli_execute_query($conn, $sql, [$child, $userid]);
-        if(!$result) {
-            echo JSON_encode(["status" => Ret::Other->value]);
-            exit();
+    // all or nothing, so a failure cannot leave a half deleted folder
+    $removedFiles = [];
+    mysqli_begin_transaction($conn);
+    try {
+        foreach (getAllChildFiles($conn, $storeid) as $child) {
+            $result = mysqli_execute_query($conn, "SELECT storeid, name FROM file WHERE storeid = ? AND userid = ?", [$child, $userid]);
+            if ($row = mysqli_fetch_assoc($result)) {
+                $removedFiles[] = $row;
+            }
+            mysqli_execute_query($conn, "DELETE FROM file WHERE storeid = ? AND userid = ?", [$child, $userid]);
         }
+        foreach (getAllChildNotes($conn, $storeid) as $child) {
+            mysqli_execute_query($conn, "DELETE FROM note WHERE storeid = ? AND userid = ?", [$child, $userid]);
+        }
+        // subfolders come before their parents
+        $folders = getAllChildFolders($conn, $storeid);
+        $folders[] = $storeid;
+        foreach ($folders as $child) {
+            mysqli_execute_query($conn, "DELETE FROM folder WHERE storeid = ? AND userid = ?", [$child, $userid]);
+        }
+        mysqli_commit($conn);
+    } catch (mysqli_sql_exception $e) {
+        mysqli_rollback($conn);
+        error_log($e->getMessage());
+        echo JSON_encode(["status" => Ret::Other->value]);
+        exit();
     }
 
-    $children = getAllChildFolders($conn, $storeid);
-    $children[] = $storeid;
-    foreach ($children as $key => $value) {
-        $sql = "DELETE FROM folder WHERE storeid = ? AND userid = ?;";
-        $result = mysqli_execute_query($conn, $sql, [$value, $userid]);
-        if(!$result) {
-            echo JSON_encode(["status" => Ret::Other->value]);
-            exit();
-        }
+    // only after the commit, a file removed from the disk cannot be rolled back
+    foreach ($removedFiles as $file) {
+        removeStoredFile($userid, $file['storeid'], $file['name']);
     }
-    
+
     echo json_encode( [ "status" => Ret::Ok->value ] );
