@@ -27,6 +27,7 @@ namespace pod {
                     name = this._data.storeid;
                 }
                 gn.io.Clipboard.writeText(link + "data/"+ gn.app.App.instance().userId +"/"+this._data.storeid+"?key="+this._data.fileKey);
+                gn.ui.popup.Toast.success(this.tr("LINK_COPIED_TO_CLIPBOARD"));
             }, this);
             this._head.add(share);
 

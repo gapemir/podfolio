@@ -50,6 +50,7 @@
         "%1_ITEMS" : ["%1 item", "%1 items"],
         "DROP_TO_UPLOAD_TO_%1" : "Drop to upload to “%1”",
         "%1_FILES_UPLOADED" : ["%1 file uploaded", "%1 files uploaded"],
-        "FOLDERS_CANNOT_BE_UPLOADED" : "Folders cannot be uploaded, only files"
+        "FOLDERS_CANNOT_BE_UPLOADED" : "Folders cannot be uploaded, only files",
+        "LINK_COPIED_TO_CLIPBOARD" : "Link copied to clipboard"
     }
 }

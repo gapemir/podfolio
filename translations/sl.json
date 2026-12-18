@@ -50,6 +50,7 @@
         "%1_ITEMS" : ["%1 element", "%1 elementa", "%1 elementi", "%1 elementov"],
         "DROP_TO_UPLOAD_TO_%1" : "Spusti za nalaganje v „%1“",
         "%1_FILES_UPLOADED" : ["%1 datoteka naložena", "%1 datoteki naloženi", "%1 datoteke naložene", "%1 datotek naloženih"],
-        "FOLDERS_CANNOT_BE_UPLOADED" : "Map ni mogoče naložiti, samo datoteke"
+        "FOLDERS_CANNOT_BE_UPLOADED" : "Map ni mogoče naložiti, samo datoteke",
+        "LINK_COPIED_TO_CLIPBOARD" : "Povezava je bila kopirana v odložišče"
     }
 }
