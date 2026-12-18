@@ -53,6 +53,16 @@
         }
         return $children;
     }
+    function getAllChildNotes($conn, $storeid) {
+        $children = array();
+        foreach (array_merge([$storeid], getAllChildFolders($conn, $storeid)) as $folder) {
+            $result = mysqli_execute_query($conn, "SELECT storeid FROM note WHERE parent = ?", [$folder]);
+            while ($row = mysqli_fetch_assoc($result)) {
+                $children[] = $row['storeid'];
+            }
+        }
+        return $children;
+    }
     function getAllChildFolders($conn, $storeid) {
         $sql = "SELECT storeid FROM folder WHERE parent = '$storeid'";
         $result = mysqli_query($conn, $sql);
@@ -62,6 +72,13 @@
             $children[] = $row['storeid'];
         }
         return $children;
+    }
+    /** removes uploaded file from the disk, its database record has to be removed separately */
+    function removeStoredFile($userid, $storeid, $name) {
+        $path = __DIR__ . "/../data/" . $userid . "/" . $storeid . "." . pathinfo($name, PATHINFO_EXTENSION);
+        if (is_file($path) && !unlink($path)) {
+            error_log("could not remove file " . $path);
+        }
     }
     function arrayToDbValueIN($conn, $items){
         $items = array_unique($items);

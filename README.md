@@ -6,12 +6,19 @@ Podfolio and new ui framework
 # setup
 
 ```
-docker build -t podfolio:latest .
-docker compose up -d
+git submodule update --init
+docker compose up -d --build
 ```
 
-make sure that `./data/`
-folder has correct permission so php can write and read to them (needs to make a folder for user and add files to that folder).
+Podfolio is then on http://localhost:8080. There are three containers:
+
+- `web` - nginx (`./docker/nginx.conf`), serves static files and passes `./php/` and `./data/` to php
+- `php` - php-fpm
+- `db` - MariaDB
+
+`gn.js` and `pod.js` are built inside of the image, so run `docker compose up -d --build` again after changing the code.
+
+Uploaded files are in the `user_data` volume and the database is in `db_data`. `docker compose down -v` deletes both.
 
 # API
 location is `./php/`

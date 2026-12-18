@@ -1,11 +1,24 @@
 services:
-  podfolio:
-    image: podfolio:latest
+  web:
+    build:
+      context: .
+      target: web
     restart: unless-stopped
     ports:
       - "8080:80"
     depends_on:
-      - db
+      php:
+        condition: service_started
+        restart: true
+
+  php:
+    build:
+      context: .
+      target: php
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
     environment:
       DB_HOST: db
       DB_PORT: 3306
@@ -13,7 +26,7 @@ services:
       DB_USERNAME: podfolio
       DB_PASSWORD: podfolio
     volumes:
-      - ".:/var/www/html"
+      - user_data:/var/www/html/data
 
   db:
     image: mariadb:latest
@@ -26,9 +39,15 @@ services:
       MARIADB_DATABASE: podfolio
       MARIADB_USER: podfolio
       MARIADB_PASSWORD: podfolio
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
     volumes:
       - db_data:/var/lib/mysql
-      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro,z
 
 volumes:
   db_data:
+  user_data:

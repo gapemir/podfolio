@@ -1,0 +1,7 @@
+.git
+gn/.git
+data
+pod.js
+gn/gn.js
+**/.bdata
+**/__pycache__
